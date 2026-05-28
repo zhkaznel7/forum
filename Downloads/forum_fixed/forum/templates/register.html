@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Forum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-800 min-h-screen">
+    <div class="max-w-md mx-auto px-5 pt-20">
+      <div class="bg-white rounded-lg p-10 shadow">
+        <h1 class="text-center text-2xl font-bold text-gray-900 mb-8">
+          Create Account
+        </h1>
+
+        {{if .Error}}
+        <div class="bg-red-50 text-red-600 px-4 py-2.5 rounded-lg mb-5 text-sm">
+          {{.Error}}
+        </div>
+        {{end}}
+
+        <form method="POST" action="/register">
+          <div class="mb-5">
+            <label for="username" class="block mb-1.5 font-medium text-sm"
+              >Username</label
+            >
+            <input
+              type="text"
+              id="username"
+              name="username"
+              required
+              placeholder="Choose a username"
+              class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 transition"
+            />
+          </div>
+
+          <div class="mb-5">
+            <label for="email" class="block mb-1.5 font-medium text-sm"
+              >Email</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+              class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 transition"
+            />
+          </div>
+
+          <div class="mb-5">
+            <label for="password" class="block mb-1.5 font-medium text-sm"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              minlength="6"
+              placeholder="At least 6 characters"
+              class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 transition"
+            />
+          </div>
+
+          <div class="mb-5">
+            <label
+              for="confirm_password"
+              class="block mb-1.5 font-medium text-sm"
+              >Confirm Password</label
+            >
+            <input
+              type="password"
+              id="confirm_password"
+              name="confirm_password"
+              required
+              placeholder="Repeat your password"
+              class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 bg-blue-500 text-white rounded-lg text-base hover:bg-blue-600 transition"
+          >
+            Register
+          </button>
+        </form>
+
+        <p class="text-center mt-5 text-sm text-gray-500">
+          Already have an account?
+          <a href="/login" class="text-blue-500 hover:underline">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

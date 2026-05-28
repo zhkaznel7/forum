@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "forum_fixed",
+			"path": ".."
+		},
+		{
+			"name": "forum-1",
+			"path": "../../../forum-1"
+		}
+	],
+	"settings": {}
+}
